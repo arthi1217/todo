@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Todo CRUD with Status</title>
+  <style>
+    body { font-family: Arial; margin: 40px; }
+    li { margin: 8px 0; cursor: pointer; }
+    .completed {
+      text-decoration: line-through;
+      color: gray;
+    }
+    button { margin-left: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <h2>Todo CRUD Application</h2>
+
+  <input type="text" id="todoInput" placeholder="Enter todo">
+  <button onclick="addTodo()">Add</button>
+
+  <ul id="todoList"></ul>
+
+  <script>
+    let todos = [];
+
+    function addTodo() {
+      let input = document.getElementById("todoInput");
+      if (input.value === "") {
+        alert("Please enter a todo");
+        return;
+      }
+
+      todos.push({ text: input.value, completed: false });
+      input.value = "";
+      displayTodos();
+    }
+
+    function displayTodos() {
+      let list = document.getElementById("todoList");
+      list.innerHTML = "";
+
+      todos.forEach((todo, index) => {
+        let li = document.createElement("li");
+        li.textContent = todo.text;
+
+        if (todo.completed) {
+          li.classList.add("completed");
+        }
+
+        li.onclick = () => toggleStatus(index);
+
+        let editBtn = document.createElement("button");
+        editBtn.textContent = "Edit";
+        editBtn.onclick = (e) => {
+          e.stopPropagation();
+          editTodo(index);
+        };
+
+        let delBtn = document.createElement("button");
+        delBtn.textContent = "Delete";
+        delBtn.onclick = (e) => {
+          e.stopPropagation();
+          deleteTodo(index);
+        };
+
+        li.appendChild(editBtn);
+        li.appendChild(delBtn);
+        list.appendChild(li);
+      });
+    }
+
+    function toggleStatus(index) {
+      todos[index].completed = !todos[index].completed;
+      displayTodos();
+    }
+
+    function editTodo(index) {
+      let newTodo = prompt("Edit todo", todos[index].text);
+      if (newTodo) {
+        todos[index].text = newTodo;
+        displayTodos();
+      }
+    }
+
+    function deleteTodo(index) {
+      todos.splice(index, 1);
+      displayTodos();
+    }
+  </script>
+
+</body>
+</html>
